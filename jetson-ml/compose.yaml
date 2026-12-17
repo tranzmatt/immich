@@ -1,0 +1,26 @@
+name: immich-jetson
+services:
+  ml:
+    build: .
+    runtime: nvidia
+    restart: unless-stopped
+    ports:
+      - "192.168.50.120:3003:3003"
+    environment:
+      DEVICE: cuda
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+      LD_LIBRARY_PATH: /usr/local/cuda/lib64:/opt/cudnn:/usr/lib/aarch64-linux-gnu/nvidia
+    volumes:
+      - models:/cache
+      - /usr/local/cuda-12.6:/usr/local/cuda:ro
+      - /usr/lib/aarch64-linux-gnu/libcudnn.so.9:/opt/cudnn/libcudnn.so.9:ro
+      - /usr/lib/aarch64-linux-gnu/libcudnn_adv.so.9:/opt/cudnn/libcudnn_adv.so.9:ro
+      - /usr/lib/aarch64-linux-gnu/libcudnn_cnn.so.9:/opt/cudnn/libcudnn_cnn.so.9:ro
+      - /usr/lib/aarch64-linux-gnu/libcudnn_engines_precompiled.so.9:/opt/cudnn/libcudnn_engines_precompiled.so.9:ro
+      - /usr/lib/aarch64-linux-gnu/libcudnn_engines_runtime_compiled.so.9:/opt/cudnn/libcudnn_engines_runtime_compiled.so.9:ro
+      - /usr/lib/aarch64-linux-gnu/libcudnn_graph.so.9:/opt/cudnn/libcudnn_graph.so.9:ro
+      - /usr/lib/aarch64-linux-gnu/libcudnn_heuristic.so.9:/opt/cudnn/libcudnn_heuristic.so.9:ro
+      - /usr/lib/aarch64-linux-gnu/libcudnn_ops.so.9:/opt/cudnn/libcudnn_ops.so.9:ro
+volumes:
+  models:
